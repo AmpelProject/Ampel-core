@@ -221,11 +221,12 @@ class AbsCompiler(AmpelUnit, AmpelABC, abstract=True):
 				)
 
 				if 'tag' in ad:
-					if isinstance(ad['tag'], frozenset):
-						ad['tag'] = list(ad['tag'])
-						tags.update(ad['tag'])
+					tag = ad['tag']
+					if isinstance(tag, frozenset):
+						ad['tag'] = list(tag)
+						tags.update(tag)
 					else:
-						tags.add(ad['tag'])
+						tags.add(tag) # type: ignore[arg-type]
 
 				al.append(ad)
 

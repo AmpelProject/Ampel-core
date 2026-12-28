@@ -76,6 +76,7 @@ build-backend = "poetry.core.masonry.api"
 [tool.pytest.ini_options]
 minversion = "6.0"
 addopts = "--showlocals -r a"
+asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
     "error",
     "default:Pydantic serializer warnings:UserWarning",
