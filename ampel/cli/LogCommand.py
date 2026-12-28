@@ -200,12 +200,10 @@ class LogCommand(AbsCoreCommand):
 			)()
 
 		matcher = LogsMatcher.new(**args)
-		loader = LogsLoader(
-			**(
-				args |
-				{'datetime_ouput': 'date' if args['date_format'] else 'string'}
-			)
-		)
+		loader_args: dict[str, Any] = args | {
+			'datetime_ouput': 'date' if args['date_format'] else 'string'
+		}
+		loader = LogsLoader(**loader_args)
 
 		if args['no_resolve_stock']:
 			args['id_mapper'] = None
